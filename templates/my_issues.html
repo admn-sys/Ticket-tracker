@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2 class="text-2xl mb-4">View your submitted issues</h2>
+  <form method="post" class="mb-4">
+    <input name="email" placeholder="Enter the email you used to report" class="border p-2 rounded mr-2">
+    <button class="bg-gray-700 text-white px-3 py-1 rounded">Lookup</button>
+  </form>
+
+  {% if issues is not none %}
+    {% if issues|length == 0 %}
+      <div>No issues found for {{ email }}</div>
+    {% else %}
+      <div class="space-y-3">
+        {% for it in issues %}
+          <div class="p-3 bg-white rounded shadow">
+            <div class="flex justify-between">
+              <div>
+                <strong>#{{ it.id }}</strong> — {{ it.module or 'General' }}
+                <div class="text-sm text-gray-600">Submitted: {{ it.created_at }}</div>
+              </div>
+              <div class="text-sm">Status: <span class="font-bold">{{ it.status }}</span></div>
+            </div>
+            <div class="mt-2">{{ it.description }}</div>
+            {% if it.screenshot %}
+              <div class="mt-2"><a class="text-sm text-blue-600" href="/uploads/{{ it.screenshot }}" target="_blank">View screenshot</a></div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+{% endblock %}
